@@ -406,4 +406,27 @@ describe('validation functions', () => {
             email()('', 'empty-email');
         }).toThrow('[empty-email] doesn\'t match the pattern');
     });
+
+    it('should not be vulnerable to ReDoS in email', () => {
+        const start = Date.now();
+        expect(() => {
+            email()('a@[1.2.3.a:' + '\\'.repeat(40) + '\n', 'email');
+        }).toThrow('[email] doesn\'t match the pattern');
+        expect(Date.now() - start).toBeLessThan(100);
+    });
+
+    it('should check email length', () => {
+        const domain = '@example.com';
+        const longest = 'a'.repeat(254 - domain.length) + domain;
+        expect(email()(longest, 'email')).toEqual(longest);
+        expect(() => {
+            email()('a' + longest, 'email');
+        }).toThrow('length(email)');
+    });
+
+    it('should check string length before the pattern', () => {
+        expect(() => {
+            string({pattern: /^a+$/, max: 3})('bbbb', 'str');
+        }).toThrow('length(str)');
+    });
 });

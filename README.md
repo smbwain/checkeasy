@@ -504,6 +504,12 @@ Thank you [joshuafcole](https://github.com/joshuafcole) for some changes here
 
 - Fixed regular expression for email and uuid checks
 
+## [1.2.2] - 2026-12-29
+
+- Security: fixed ReDoS vulnerability in `email` (CWE-1333 - exponential backtracking on crafted address literals)
+
+Thank you [F1Security Team HLML](https://github.com/HLMLSAMDO) for report.
+
 # License
 
 ISC
